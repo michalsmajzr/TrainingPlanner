@@ -23,7 +23,7 @@
     "DELETE_DESCRIPTION": "Trénink a všechny jeho záznamy budou trvale odstraněny. Tuto akci nelze vrátit zpět."
   },
   "WORKOUTS": {
-    "DELETE_SUCCESS": "Tréninkový program byl úspěšně smazán.",
+    "DELETE_SUCCESS": "Zápis tréninku byl smazán.",
     "LOADING_DETAIL": "Načítám trénink...",
     "BACK_TO_DASHBOARD": "Zpět na dashboard",
     "BACK_RECORD_WORKOUT": "Zpět na zapsat trénink",
@@ -132,6 +132,10 @@
     }
   },
   "RECORD_WORKOUT": {
+    "EDITING": "Ukládám cvik...",
+    "EDIT_EXERCISE": "Upravit cvik",
+    "EDIT_SUCCESS": "Cvik byl úspěšně upraven.",
+    "EDIT_FAILED": "Cvik se nepodařilo upravit.",
     "TITLE": "Trénink",
     "DATE_FORMAT": "d. M.",
     "DELETE_EXERCISE": "Odebrat cvik",
@@ -145,6 +149,15 @@
     "START": "Začít trénink",
     "STARTING": "Vytvářím trénink...",
     "ADD_EXERCISE": "Přidat cvik",
-    "FAILED": "Trénink se nepodařilo vytvořit."
+    "FAILED": "Trénink se nepodařilo vytvořit.",
+    "ADD_SET": "Přidat sérii",
+    "SET": "Série",
+    "KG": "Kg",
+    "REPETITIONS": "Opakování",
+    "ADD_SET_FAILED": "Sérii se nepodařilo přidat.",
+    "SAVE_SET_FAILED": "Sérii se nepodařilo uložit. Zkuste to prosím znovu.",
+    "INVALID_SET": "Zadejte nezápornou váhu s nejvýše dvěma desetinnými místy a kladný celý počet opakování.",
+    "DELETE_SET": "Smazat sérii",
+    "DELETE_SET_FAILED": "Sérii se nepodařilo smazat."
   }
 }

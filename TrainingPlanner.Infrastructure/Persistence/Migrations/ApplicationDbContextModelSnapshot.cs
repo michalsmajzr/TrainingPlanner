@@ -422,7 +422,7 @@ namespace TrainingPlanner.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("TrainingPlanner.Domain.Workouts.Workouts.WorkoutSet", b =>
                 {
                     b.HasOne("TrainingPlanner.Domain.Workouts.Workouts.WorkoutExercise", "WorkoutExercise")
-                        .WithMany("Sets")
+                        .WithMany("WorkoutSets")
                         .HasForeignKey("WorkoutExerciseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -437,7 +437,7 @@ namespace TrainingPlanner.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("TrainingPlanner.Domain.Workouts.Workouts.WorkoutExercise", b =>
                 {
-                    b.Navigation("Sets");
+                    b.Navigation("WorkoutSets");
                 });
 #pragma warning restore 612, 618
         }

@@ -132,6 +132,10 @@
     }
   },
   "RECORD_WORKOUT": {
+    "EDITING": "Saving exercise...",
+    "EDIT_EXERCISE": "Edit exercise",
+    "EDIT_SUCCESS": "Exercise updated successfully.",
+    "EDIT_FAILED": "Failed to update exercise.",
     "TITLE": "Workout",
     "DATE_FORMAT": "MMMM d",
     "DELETE_EXERCISE": "Remove exercise",
@@ -145,6 +149,15 @@
     "START": "Start workout",
     "STARTING": "Creating workout...",
     "ADD_EXERCISE": "Add exercise",
-    "FAILED": "Failed to create workout."
+    "FAILED": "Failed to create workout.",
+    "ADD_SET": "Add set",
+    "SET": "Set",
+    "KG": "Kg",
+    "REPETITIONS": "Repetitions",
+    "ADD_SET_FAILED": "Failed to add the set.",
+    "SAVE_SET_FAILED": "Failed to save the set. Please try again.",
+    "INVALID_SET": "Enter a non-negative weight with up to two decimal places and a positive whole number of repetitions.",
+    "DELETE_SET": "Delete set",
+    "DELETE_SET_FAILED": "Failed to delete the set."
   }
 }

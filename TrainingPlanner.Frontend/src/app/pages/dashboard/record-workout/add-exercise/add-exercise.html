@@ -7,7 +7,7 @@
       </button>
     </div>
     <div class="flex items-center justify-between mb-4">
-      <app-page-header [title]="'EXERCISES.TITLE' | translate" />
+      <app-page-header [title]="(workoutExerciseId ? 'RECORD_WORKOUT.EDIT_EXERCISE' : 'EXERCISES.TITLE') | translate" />
     </div>
   </header>
 
@@ -19,7 +19,7 @@
     </p>
 
     <p *ngIf="saveError()" role="alert" class="mb-4 text-sm text-destructive">{{ saveError() }}</p>
-    <p *ngIf="isSaving()" role="status" class="mb-4 text-sm text-muted-foreground">{{ 'RECORD_WORKOUT.ADDING' | translate }}</p>
+    <p *ngIf="isSaving()" role="status" class="mb-4 text-sm text-muted-foreground">{{ (workoutExerciseId ? 'RECORD_WORKOUT.EDITING' : 'RECORD_WORKOUT.ADDING') | translate }}</p>
 
     <p *ngIf="isLoading()"
         class="mb-4 text-sm text-muted-foreground">
@@ -32,9 +32,9 @@
     </p>
 
     <div *ngIf="!isLoading() && !loadError()" class="grid gap-3">
-      <button hlmCard type="button" (click)="addExercise(exercise.id)" [disabled]="isSaving() || !workoutId"
+      <button hlmCard type="button" (click)="selectExercise(exercise.id)" [disabled]="isSaving() || !workoutId"
               *ngFor="let exercise of exercises()"
-              class="cursor-pointer p-4 text-left transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
+              class="onclick-card p-4 text-left disabled:pointer-events-none disabled:opacity-50">
         <h2 class="text-md font-medium">
           {{exercise.isDefault ? (('EXERCISES.NAMES.' + exercise.name) | translate) : exercise.name}}
         </h2>

@@ -16,7 +16,11 @@ public sealed class WorkoutController(
     ICommandHandler<AddWorkoutExerciseCommand, Guid> addWorkoutExerciseHandler,
     ICommandHandler<FinishWorkoutCommand, bool> finishWorkoutHandler,
     ICommandHandler<DeleteWorkoutCommand, bool> deleteWorkoutHandler,
-    ICommandHandler<DeleteWorkoutExerciseCommand, bool> deleteWorkoutExerciseHandler)
+    ICommandHandler<DeleteWorkoutExerciseCommand, bool> deleteWorkoutExerciseHandler,
+    ICommandHandler<AddWorkoutSetCommand, Guid> addWorkoutSetHandler,
+    ICommandHandler<UpdateWorkoutSetCommand, bool> updateWorkoutSetHandler,
+    ICommandHandler<DeleteWorkoutSetCommand, bool> deleteWorkoutSetHandler,
+    ICommandHandler<UpdateWorkoutExerciseCommand, bool> updateWorkoutExerciseHandler)
     : ApiControllerBase
 {
     // POST api/workout
@@ -145,9 +149,7 @@ public sealed class WorkoutController(
 
     // DELETE api/workout/{workoutId}
     [HttpDelete("{workoutId:guid}")]
-    public async Task<IActionResult> DeleteWorkout(
-        Guid workoutId,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> DeleteWorkout(Guid workoutId, CancellationToken cancellationToken)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
@@ -213,8 +215,164 @@ public sealed class WorkoutController(
 
         return NoContent();
     }
+
+    // DELETE api/workout/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}
+    [HttpPost("{workoutId:guid}/exercises/{workoutExerciseId:guid}/sets")]
+    public async Task<IActionResult> AddSet(
+        Guid workoutId,
+        Guid workoutExerciseId,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Unauthorized();
+        }
+
+        var result = await addWorkoutSetHandler.Handle(new AddWorkoutSetCommand(workoutId, workoutExerciseId, userId), cancellationToken);
+
+        if (result.IsFailure)
+        {
+            var (statusCode, title) = result.Error.Code switch
+            {
+                "workout_exercise.not_found" => (StatusCodes.Status404NotFound, "Not Found"),
+                "workout.not_in_progress" => (StatusCodes.Status409Conflict, "Conflict"),
+                _ => (StatusCodes.Status400BadRequest, "Bad Request")
+            };
+
+            return ProblemResponse(
+                statusCode: statusCode,
+                errorCode: result.Error.Code,
+                detail: result.Error.Description,
+                title: title);
+        }
+
+        return StatusCode(StatusCodes.Status201Created, new AddWorkoutSetResponse(result.Value));
+    }
+
+    // DELETE api/workout/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}
+    [HttpPut("{workoutId:guid}/exercises/{workoutExerciseId:guid}/sets/{setId:guid}")]
+    public async Task<IActionResult> UpdateSet(
+        Guid workoutId,
+        Guid workoutExerciseId,
+        Guid setId,
+        UpdateWorkoutSetRequest request,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Unauthorized();
+        }
+
+        var result = await updateWorkoutSetHandler.Handle(
+            new UpdateWorkoutSetCommand(
+                workoutId,
+                workoutExerciseId,
+                setId,
+                userId,
+                request.WeightKg,
+                request.Repetitions), cancellationToken);
+
+        if (result.IsFailure)
+        {
+            var (statusCode, title) = result.Error.Code switch
+            {
+                "workout_set.not_found" => (StatusCodes.Status404NotFound, "Not Found"),
+                "workout.not_in_progress" => (StatusCodes.Status409Conflict, "Conflict"),
+                _ => (StatusCodes.Status400BadRequest, "Bad Request")
+            };
+
+            return ProblemResponse(
+                statusCode: statusCode,
+                errorCode: result.Error.Code,
+                detail: result.Error.Description,
+                title: title);
+        }
+
+        return NoContent();
+    }
+
+    // DELETE api/workout/{workoutId}/exercises/{workoutExerciseId}/sets/{setId}
+    [HttpDelete("{workoutId:guid}/exercises/{workoutExerciseId:guid}/sets/{setId:guid}")]
+    public async Task<IActionResult> DeleteSet(
+        Guid workoutId,
+        Guid workoutExerciseId,
+        Guid setId,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Unauthorized();
+        }
+
+        var result = await deleteWorkoutSetHandler.Handle(new DeleteWorkoutSetCommand(workoutId, workoutExerciseId, setId, userId), cancellationToken);
+
+        if (result.IsFailure)
+        {
+            var (statusCode, title) = result.Error.Code switch
+            {
+                "workout_set.not_found" => (StatusCodes.Status404NotFound, "Not Found"),
+                "workout.not_in_progress" => (StatusCodes.Status409Conflict, "Conflict"),
+                _ => (StatusCodes.Status400BadRequest, "Bad Request")
+            };
+
+            return ProblemResponse(
+                statusCode: statusCode,
+                errorCode: result.Error.Code,
+                detail: result.Error.Description,
+                title: title);
+        }
+
+        return NoContent();
+    }
+
+    // PUT api/workout/{workoutId}/exercises/{workoutExerciseId}
+    [HttpPut("{workoutId:guid}/exercises/{workoutExerciseId:guid}")]
+    public async Task<IActionResult> UpdateExercise(
+        Guid workoutId,
+        Guid workoutExerciseId,
+        UpdateWorkoutExerciseRequest request,
+        CancellationToken cancellationToken)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Unauthorized();
+        }
+
+        var result = await updateWorkoutExerciseHandler.Handle(
+            new UpdateWorkoutExerciseCommand(
+                workoutId,
+                workoutExerciseId,
+                userId,
+                request.ExerciseId), cancellationToken);
+
+        if (result.IsFailure)
+        {
+            var (statusCode, title) = result.Error.Code switch
+            {
+                "workout_exercise.not_found" or "exercise.not_found" => (StatusCodes.Status404NotFound, "Not Found"),
+                "workout.not_in_progress" => (StatusCodes.Status409Conflict, "Conflict"),
+                _ => (StatusCodes.Status400BadRequest, "Bad Request")
+            };
+
+            return ProblemResponse(
+                statusCode: statusCode,
+                errorCode: result.Error.Code,
+                detail: result.Error.Description,
+                title: title);
+        }
+
+        return NoContent();
+    }
 }
 
 public sealed record CreateWorkoutResponse(Guid Id);
 public sealed record AddWorkoutExerciseRequest(Guid ExerciseId);
 public sealed record AddWorkoutExerciseResponse(Guid Id);
+public sealed record AddWorkoutSetResponse(Guid Id);
+
+public sealed record UpdateWorkoutSetRequest(decimal? WeightKg, int? Repetitions);
+public sealed record UpdateWorkoutExerciseRequest(Guid ExerciseId);

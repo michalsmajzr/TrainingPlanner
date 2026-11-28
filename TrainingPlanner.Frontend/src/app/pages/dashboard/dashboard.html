@@ -30,7 +30,7 @@
     <div *ngFor="let workout of workouts()"
          class="relative">
       <a hlmCard
-         class="block cursor-pointer p-4 pr-16 transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+         class="onclick-card block p-4 pr-16"
          [routerLink]="['/record-workout']"
          [queryParams]="{ workoutId: workout.id }"
          [attr.aria-label]="

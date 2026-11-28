@@ -23,7 +23,7 @@ public class WorkoutExerciseConfiguration : IEntityTypeConfiguration<WorkoutExer
             .HasForeignKey(x => x.ExerciseId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasMany(x => x.Sets)
+        builder.HasMany(x => x.WorkoutSets)
             .WithOne(x => x.WorkoutExercise)
             .HasForeignKey(x => x.WorkoutExerciseId)
             .OnDelete(DeleteBehavior.Cascade);

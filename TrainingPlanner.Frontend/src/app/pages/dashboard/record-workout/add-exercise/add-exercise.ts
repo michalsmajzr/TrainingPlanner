@@ -4,6 +4,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
+import { toast } from '@spartan-ng/brain/sonner';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmLabelImports } from '@spartan-ng/helm/label';
@@ -60,8 +61,37 @@ export class AddExercisePage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly workoutId = this.route.snapshot.queryParamMap.get('workoutId');
+  readonly workoutExerciseId = this.route.snapshot.queryParamMap.get('workoutExerciseId');
   readonly isSaving = signal(false);
   readonly saveError = signal<string | null>(null);
+
+  selectExercise(exerciseId: string): void {
+    if (this.workoutExerciseId) {
+      this.editExercise(exerciseId);
+    } else {
+      this.addExercise(exerciseId);
+    }
+  }
+
+  editExercise(exerciseId: string): void {
+    if (this.isSaving() || !this.workoutId || !this.workoutExerciseId) return;
+    this.isSaving.set(true);
+    this.saveError.set(null);
+
+    const url = '/api/workout/' + encodeURIComponent(this.workoutId) + '/exercises/' + encodeURIComponent(this.workoutExerciseId);
+
+    this.http.put<void>(url, { exerciseId }).pipe(
+      finalize(() => this.isSaving.set(false)),
+    ).subscribe({
+      next: () => {
+        toast.success(this.translate.instant('RECORD_WORKOUT.EDIT_SUCCESS'));
+        void this.router.navigate(['/record-workout'], { queryParams: { workoutId: this.workoutId } });
+      },
+      error: (error: HttpErrorResponse) => {
+        toast.error(this.getErrorMessage(error, 'RECORD_WORKOUT.EDIT_FAILED'));
+      },
+    });
+  }
 
   addExercise(exerciseId: string): void {
     if (this.isSaving() || !this.workoutId) return;
@@ -75,7 +105,10 @@ export class AddExercisePage {
       finalize(() => this.isSaving.set(false)),
     ).subscribe({
       next: () => {
-        void this.router.navigate(['/record-workout'], { queryParams: { workoutId: this.workoutId } });
+        void this.router.navigate(['/record-workout'], {
+          queryParams: { workoutId: this.workoutId },
+          fragment: 'add-exercise',
+        });
       },
       error: (error: HttpErrorResponse) => this.saveError.set(this.getErrorMessage(error, 'RECORD_WORKOUT.ADD_FAILED')),
     });

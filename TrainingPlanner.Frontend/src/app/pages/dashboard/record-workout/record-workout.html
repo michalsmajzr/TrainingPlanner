@@ -16,49 +16,129 @@
     <p role="status">{{ 'RECORD_WORKOUT.STARTING' | translate }}</p>
     }
 
+    <!-- Workout exercises -->
     @for (exercise of exercises(); track exercise.id) {
-    <section hlmCard class="p-4">
-      <div class="flex items-center justify-between">
+    <section hlmCard class="p-4 ">
+      <div class="flex justify-between">
         <h2 class="text-md font-medium">
           {{exercise.isDefault ? (('EXERCISES.NAMES.' + exercise.name) | translate) : exercise.name}}
         </h2>
 
-        <hlm-alert-dialog #deleteDialog="hlmAlertDialog" [closeOnOutsidePointerEvents]="true">
-          <button hlmBtn
-                  hlmAlertDialogTrigger
-                  type="button"
-                  variant="destructive"
-                  size="icon"
-                  class="shrink-0"
-                  [attr.aria-label]="'RECORD_WORKOUT.DELETE_EXERCISE' | translate">
-            <ng-icon name="lucideX" />
+        <div class="flex items-center gap-2">
+          <button hlmBtn variant="outline" size="icon"
+             routerLink="/record-workout/add-exercise"
+             [queryParams]="{ workoutId: workoutId(), workoutExerciseId: exercise.id }"
+             [attr.aria-label]="'RECORD_WORKOUT.EDIT_EXERCISE' | translate">
+            <ng-icon name="lucidePencil" />
           </button>
 
-          <ng-template hlmAlertDialogPortal>
-            <hlm-alert-dialog-content>
-              <hlm-alert-dialog-header>
-                <h2 hlmAlertDialogTitle>{{ 'RECORD_WORKOUT.DELETE_TITLE' | translate }}</h2>
-                <p hlmAlertDialogDescription>{{ 'RECORD_WORKOUT.DELETE_DESCRIPTION' | translate }}</p>
-              </hlm-alert-dialog-header>
-              <hlm-alert-dialog-footer>
-                <button hlmAlertDialogCancel type="button">{{ 'BUTTONS.CANCEL' | translate }}</button>
-                <button hlmAlertDialogAction type="button" variant="destructive"
-                        (click)="deleteExercise(exercise.id); deleteDialog.close()">
-                  {{ 'BUTTONS.DELETE' | translate }}
-                </button>
-              </hlm-alert-dialog-footer>
-            </hlm-alert-dialog-content>
-          </ng-template>
-        </hlm-alert-dialog>
+          <hlm-alert-dialog #deleteDialog="hlmAlertDialog" [closeOnOutsidePointerEvents]="true">
+            <button hlmBtn
+                    hlmAlertDialogTrigger
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    [attr.aria-label]="'RECORD_WORKOUT.DELETE_EXERCISE' | translate">
+              <ng-icon name="lucideX" />
+            </button>
+
+            <!-- Delete exercise dialog -->
+            <ng-template hlmAlertDialogPortal>
+              <hlm-alert-dialog-content>
+                <hlm-alert-dialog-header>
+                  <h2 hlmAlertDialogTitle>{{ 'RECORD_WORKOUT.DELETE_TITLE' | translate }}</h2>
+                  <p hlmAlertDialogDescription>{{ 'RECORD_WORKOUT.DELETE_DESCRIPTION' | translate }}</p>
+                </hlm-alert-dialog-header>
+                <hlm-alert-dialog-footer>
+                  <button hlmAlertDialogCancel type="button">{{ 'BUTTONS.CANCEL' | translate }}</button>
+                  <button hlmAlertDialogAction type="button" variant="destructive"
+                          (click)="deleteExercise(exercise.id); deleteDialog.close()">
+                    {{ 'BUTTONS.DELETE' | translate }}
+                  </button>
+                </hlm-alert-dialog-footer>
+              </hlm-alert-dialog-content>
+            </ng-template>
+          </hlm-alert-dialog>
+        </div>
+      </div>
+
+      <!-- Exercise sets -->
+      @if (exercise.sets.length > 0) {
+      <table class="mb-4 w-full table-fixed text-sm">
+        <thead>
+          <tr>
+            <th scope="col" class="w-15 pb-2 text-left font-normal">
+              {{ 'RECORD_WORKOUT.SET' | translate }}
+            </th>
+            <th scope="col" class="pr-3 pb-2 text-left font-normal">
+              {{ 'RECORD_WORKOUT.KG' | translate }}
+            </th>
+            <th scope="col" class="pr-3 pb-2 text-left font-normal">
+              {{ 'RECORD_WORKOUT.REPETITIONS' | translate }}
+            </th>
+            <th scope="col" class="w-9">
+              <span class="sr-only">
+                {{ 'RECORD_WORKOUT.DELETE_SET' | translate }}
+              </span>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (set of exercise.sets; track set.id; let index = $index) {
+          <tr [formGroup]="set.form">
+            <th scope="row" class="py-1 text-left font-normal">
+              {{ index + 1 }}
+            </th>
+
+            <td class="py-1 pr-3">
+              <input hlmInput type="number" min="0" max="99999.99" step="1" inputmode="decimal" formControlName="weightKg"
+                     class="w-full bg-background dark:bg-input/30 dark:shadow-none"
+                     [attr.aria-label]="('RECORD_WORKOUT.KG' | translate) + ', '
+                     + ('RECORD_WORKOUT.SET' | translate) + ' ' + (index + 1)"
+                     [attr.aria-invalid]="set.form.controls.weightKg.touched && set.form.controls.weightKg.invalid"
+                     (blur)="saveSet(exercise.id, set)" />
+            </td>
+
+            <td class="py-1 pr-3">
+              <input hlmInput type="number" min="1" max="99999" step="1" inputmode="numeric" formControlName="repetitions"
+                     class="w-full bg-background dark:bg-input/30 dark:shadow-none"
+                     [attr.aria-label]="('RECORD_WORKOUT.REPETITIONS' | translate) + ', '
+                     + ('RECORD_WORKOUT.SET' | translate) + ' ' + (index + 1)"
+                     [attr.aria-invalid]="set.form.controls.repetitions.touched && set.form.controls.repetitions.invalid"
+                     (blur)="saveSet(exercise.id, set)" />
+            </td>
+
+            <td class="py-1">
+              <button hlmBtn type="button" variant="destructive" size="icon"
+                      [disabled]="deletingSets().has(set.id) || savingSets().has(set.id)"
+                      [attr.aria-label]="('RECORD_WORKOUT.DELETE_SET' | translate) + ' ' + (index + 1)"
+                      (click)="deleteSet(exercise.id, set)">
+                <ng-icon name="lucideX" />
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+      }
+
+      <!-- Add set button -->
+      <div class="w-full flex justify-end">
+        <button hlmBtn variant="outline" type="button" [disabled]="addingSets().has(exercise.id)" (click)="addSet(exercise.id)" class="px-3">
+          <ng-icon name="lucidePlus" />
+          {{ 'RECORD_WORKOUT.ADD_SET' | translate }}
+        </button>
       </div>
     </section>
     }
 
+    <!-- Add exercise link -->
     @if (workoutId()) {
-    <a hlmCard
+    <a hlmCard #addExerciseLink id="add-exercise"
        routerLink="/record-workout/add-exercise"
        [queryParams]="{ workoutId: workoutId() }"
-       class="cursor-pointer items-center justify-center gap-3 p-3 transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+       class="onclick-card items-center justify-center gap-3 p-3">
       <span class="font-medium">{{ 'RECORD_WORKOUT.ADD_EXERCISE' | translate }}</span>
     </a>
     }

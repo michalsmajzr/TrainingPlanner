@@ -36,7 +36,7 @@ public sealed class GetWorkoutByIdQueryHandler(IApplicationDbContext dbContext) 
             .Include(x => x.Exercises)
                 .ThenInclude(x => x.Exercise)
             .Include(x => x.Exercises)
-                .ThenInclude(x => x.Sets)
+                .ThenInclude(x => x.WorkoutSets)
             .FirstOrDefaultAsync(x => x.Id == query.Id && x.UserId == query.UserId, cancellationToken);
 
         if (workout is null)
@@ -56,7 +56,7 @@ public sealed class GetWorkoutByIdQueryHandler(IApplicationDbContext dbContext) 
                     x.ExerciseId,
                     x.Exercise.Name,
                     x.Position,
-                    x.Sets
+                    x.WorkoutSets
                         .OrderBy(s => s.Position)
                         .Select(s => new WorkoutSetDto(
                             s.Id,

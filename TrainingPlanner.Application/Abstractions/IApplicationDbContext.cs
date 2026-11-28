@@ -8,6 +8,7 @@ public interface IApplicationDbContext
 {
     DbSet<Workout> Workouts { get; }
     DbSet<WorkoutExercise> WorkoutExercises { get; }
+    DbSet<WorkoutSet> WorkoutSets { get; }
     DbSet<Exercise> Exercises { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

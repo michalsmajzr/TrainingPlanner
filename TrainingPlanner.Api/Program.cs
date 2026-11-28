@@ -91,6 +91,10 @@ builder.Services.AddScoped<ICommandHandler<FinishWorkoutCommand, bool>, FinishWo
 builder.Services.AddScoped<IQueryHandler<GetAllWorkoutsQuery, IReadOnlyList<WorkoutListItemDto>>, GetAllWorkoutsQueryHandler>();
 builder.Services.AddScoped<ICommandHandler<DeleteWorkoutCommand, bool>, DeleteWorkoutCommandHandler>();
 builder.Services.AddScoped<ICommandHandler<DeleteWorkoutExerciseCommand, bool>, DeleteWorkoutExerciseCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<AddWorkoutSetCommand, Guid>, AddWorkoutSetCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<UpdateWorkoutSetCommand, bool>, UpdateWorkoutSetCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<DeleteWorkoutSetCommand, bool>, DeleteWorkoutSetCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<UpdateWorkoutExerciseCommand, bool>, UpdateWorkoutExerciseCommandHandler>();
 
 // Configure CORS policy to allow requests from the Angular frontend.
 builder.Services.AddCors(options =>

@@ -6,7 +6,7 @@ import { finalize } from 'rxjs';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmItemImports } from '@spartan-ng/helm/item';
 import { LanguageSwitcherComponent } from '@components/language-switcher';
 import { PageLayoutComponent } from '@components/page-layout/page-layout';
 import { PageHeaderComponent } from '@components/page-header/page-header';
@@ -37,7 +37,7 @@ type ApiErrorResponse = {
     RouterLink,
     TranslatePipe,
     HlmButtonImports,
-    HlmCardImports,
+    HlmItemImports,
     HlmAlertDialogImports,
     LanguageSwitcherComponent,
     PageLayoutComponent,

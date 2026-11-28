@@ -16,47 +16,39 @@
     {{ loadError() }}
   </p>
 
-  <p *ngIf="isLoading()"
-      class="mb-4 text-sm text-muted-foreground">
+  <p *ngIf="isLoading()" class="mb-4 text-sm text-muted-foreground">
     {{ 'DASHBOARD.LOADING' | translate }}
   </p>
 
-  <p *ngIf="!isLoading() && !loadError() && workouts().length === 0"
-      class="mb-4 text-sm text-muted-foreground">
+  <p *ngIf="!isLoading() && !loadError() && workouts().length === 0" class="mb-4 text-sm text-muted-foreground">
     {{ 'DASHBOARD.EMPTY' | translate }}
   </p>
 
   <div class="flex flex-col gap-3">
-    <div *ngFor="let workout of workouts()"
-         class="relative">
-      <a hlmCard
-         class="onclick-card block p-4 pr-16"
+    <div *ngFor="let workout of workouts()" class="relative">
+      <a hlmItem variant="muted"
+         class="pr-16"
          [routerLink]="['/record-workout']"
-         [queryParams]="{ workoutId: workout.id }"
+         [queryParams]="{ workoutId: workout.id }"  
          [attr.aria-label]="
         ('DASHBOARD.GO_TO' | translate) +
         ' ' +
         (workout.startedAt | date : 'dd.MM.yyyy HH:mm')
       ">
-        <h2 class="text-lg font-medium">
-          {{ workout.startedAt | date : 'dd.MM.yyyy' }}
-        </h2>
+        <div hlmItemContent>
+          <h2 hlmItemTitle class="text-base">
+            {{ workout.startedAt | date : 'dd.MM.yyyy' }}
+          </h2>
 
-        <p class="text-sm text-muted-foreground">
-          {{ workout.startedAt | date : 'HH:mm' }}
-          {{ workout.exerciseCount }}
-        </p>
+          <p hlmItemDescription>
+            {{ workout.startedAt | date : 'HH:mm' }}
+            {{ workout.exerciseCount }}
+          </p>
+        </div>
       </a>
 
-      <hlm-alert-dialog #deleteDialog="hlmAlertDialog"
-                        class="absolute right-4 top-1/2 -translate-y-1/2"
-                        [closeOnOutsidePointerEvents]="true">
-        <button hlmBtn
-                hlmAlertDialogTrigger
-                type="button"
-                variant="destructive"
-                size="icon"
-                [attr.aria-label]="'RECORD_WORKOUT.DELETE' | translate">
+      <hlm-alert-dialog #deleteDialog="hlmAlertDialog"class="absolute right-4 top-1/2 -translate-y-1/2" [closeOnOutsidePointerEvents]="true">
+        <button hlmBtn hlmAlertDialogTrigger type="button" variant="destructive" size="icon" [attr.aria-label]="'RECORD_WORKOUT.DELETE' | translate">
           <ng-icon name="lucideX" />
         </button>
 
@@ -73,8 +65,7 @@
             </hlm-alert-dialog-header>
 
             <hlm-alert-dialog-footer>
-              <button hlmAlertDialogCancel
-                      type="button">
+              <button hlmAlertDialogCancel type="button">
                 {{ 'BUTTONS.CANCEL' | translate }}
               </button>
 

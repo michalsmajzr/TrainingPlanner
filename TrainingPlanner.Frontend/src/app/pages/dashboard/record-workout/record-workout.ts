@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { debounceTime, finalize } from 'rxjs';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmItemImports } from '@spartan-ng/helm/item';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideArrowLeft, lucidePlus, lucideX } from '@ng-icons/lucide';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -51,6 +52,7 @@ interface WorkoutExerciseRow extends Omit<WorkoutExerciseDto, 'sets'> {
     NgIcon,
     HlmButtonImports,
     HlmCardImports,
+    HlmItemImports,
     TranslatePipe,
     PageLayoutComponent,
     PageHeaderComponent,

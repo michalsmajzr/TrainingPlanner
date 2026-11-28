@@ -32,12 +32,14 @@
     </p>
 
     <div *ngIf="!isLoading() && !loadError()" class="grid gap-3">
-      <button hlmCard type="button" (click)="selectExercise(exercise.id)" [disabled]="isSaving() || !workoutId"
+      <button hlmItem variant="muted" type="button" (click)="selectExercise(exercise.id)" [disabled]="isSaving() || !workoutId"
               *ngFor="let exercise of exercises()"
-              class="onclick-card p-4 text-left disabled:pointer-events-none disabled:opacity-50">
-        <h2 class="text-md font-medium">
-          {{exercise.isDefault ? (('EXERCISES.NAMES.' + exercise.name) | translate) : exercise.name}}
-        </h2>
+              class="cursor-pointer text-left hover:bg-muted disabled:pointer-events-none disabled:opacity-50">
+        <span hlmItemContent>
+          <span hlmItemTitle class="p-1">
+            {{exercise.isDefault ? (('EXERCISES.NAMES.' + exercise.name) | translate) : exercise.name}}
+          </span>
+        </span>
       </button>
     </div>
   </section>

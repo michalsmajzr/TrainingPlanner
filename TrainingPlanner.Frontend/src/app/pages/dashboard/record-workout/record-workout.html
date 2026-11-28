@@ -11,24 +11,24 @@
     </div>
   </header>
 
-  <section class="flex flex-col gap-3">
+  <main class="flex flex-col gap-3">
     @if (isCreating()) {
     <p role="status">{{ 'RECORD_WORKOUT.STARTING' | translate }}</p>
     }
 
     <!-- Workout exercises -->
     @for (exercise of exercises(); track exercise.id) {
-    <section hlmCard class="p-4 ">
-      <div class="flex justify-between">
-        <h2 class="text-md font-medium">
+    <hlm-card class="p-4 bg-muted/50">
+      <section class="flex justify-between gap-1">
+        <h2 class="text-sm font-medium">
           {{exercise.isDefault ? (('EXERCISES.NAMES.' + exercise.name) | translate) : exercise.name}}
         </h2>
 
         <div class="flex items-center gap-2">
           <button hlmBtn variant="outline" size="icon"
-             routerLink="/record-workout/add-exercise"
-             [queryParams]="{ workoutId: workoutId(), workoutExerciseId: exercise.id }"
-             [attr.aria-label]="'RECORD_WORKOUT.EDIT_EXERCISE' | translate">
+                  routerLink="/record-workout/add-exercise"
+                  [queryParams]="{ workoutId: workoutId(), workoutExerciseId: exercise.id }"
+                  [attr.aria-label]="'RECORD_WORKOUT.EDIT_EXERCISE' | translate">
             <ng-icon name="lucidePencil" />
           </button>
 
@@ -60,11 +60,11 @@
             </ng-template>
           </hlm-alert-dialog>
         </div>
-      </div>
+      </section>
 
       <!-- Exercise sets -->
       @if (exercise.sets.length > 0) {
-      <table class="mb-4 w-full table-fixed text-sm">
+      <table class="w-full table-fixed text-sm">
         <thead>
           <tr>
             <th scope="col" class="w-15 pb-2 text-left font-normal">
@@ -93,20 +93,20 @@
 
             <td class="py-1 pr-3">
               <input hlmInput type="number" min="0" max="99999.99" step="1" inputmode="decimal" formControlName="weightKg"
-                     class="w-full bg-background dark:bg-input/30 dark:shadow-none"
-                     [attr.aria-label]="('RECORD_WORKOUT.KG' | translate) + ', '
-                     + ('RECORD_WORKOUT.SET' | translate) + ' ' + (index + 1)"
-                     [attr.aria-invalid]="set.form.controls.weightKg.touched && set.form.controls.weightKg.invalid"
-                     (blur)="saveSet(exercise.id, set)" />
+                      class="w-full bg-background dark:bg-input/30 dark:shadow-none"
+                      [attr.aria-label]="('RECORD_WORKOUT.KG' | translate) + ', '
+              + ('RECORD_WORKOUT.SET' | translate) + ' ' + (index + 1)"
+                      [attr.aria-invalid]="set.form.controls.weightKg.touched && set.form.controls.weightKg.invalid"
+                      (blur)="saveSet(exercise.id, set)" />
             </td>
 
             <td class="py-1 pr-3">
               <input hlmInput type="number" min="1" max="99999" step="1" inputmode="numeric" formControlName="repetitions"
-                     class="w-full bg-background dark:bg-input/30 dark:shadow-none"
-                     [attr.aria-label]="('RECORD_WORKOUT.REPETITIONS' | translate) + ', '
-                     + ('RECORD_WORKOUT.SET' | translate) + ' ' + (index + 1)"
-                     [attr.aria-invalid]="set.form.controls.repetitions.touched && set.form.controls.repetitions.invalid"
-                     (blur)="saveSet(exercise.id, set)" />
+                      class="w-full bg-background dark:bg-input/30 dark:shadow-none"
+                      [attr.aria-label]="('RECORD_WORKOUT.REPETITIONS' | translate) + ', '
+              + ('RECORD_WORKOUT.SET' | translate) + ' ' + (index + 1)"
+                      [attr.aria-invalid]="set.form.controls.repetitions.touched && set.form.controls.repetitions.invalid"
+                      (blur)="saveSet(exercise.id, set)" />
             </td>
 
             <td class="py-1">
@@ -130,20 +130,21 @@
           {{ 'RECORD_WORKOUT.ADD_SET' | translate }}
         </button>
       </div>
-    </section>
+    </hlm-card>
     }
 
     <!-- Add exercise link -->
     @if (workoutId()) {
-    <a hlmCard #addExerciseLink id="add-exercise"
+    <a hlmItem variant="muted" #addExerciseLink id="add-exercise"
        routerLink="/record-workout/add-exercise"
        [queryParams]="{ workoutId: workoutId() }"
-       class="onclick-card items-center justify-center gap-3 p-3">
-      <span class="font-medium">{{ 'RECORD_WORKOUT.ADD_EXERCISE' | translate }}</span>
+       class="justify-center">
+      <ng-icon name="lucidePlus" class="text-base" />
+      <span hlmItemTitle>{{ 'RECORD_WORKOUT.ADD_EXERCISE' | translate }}</span>
     </a>
     }
     @if (errorMessage()) {
     <p role="alert" class="text-sm text-destructive">{{ errorMessage() }}</p>
     }
-  </section>
+  </main>
 </app-page-layout>

@@ -10,7 +10,7 @@ import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideArrowLeft } from '@ng-icons/lucide';
-import { HlmCardImports } from '@spartan-ng/helm/card';
+import { HlmItemImports } from '@spartan-ng/helm/item';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { PageLayoutComponent } from '@components/page-layout/page-layout';
 import { PageHeaderComponent } from '@components/page-header/page-header'; 
@@ -40,7 +40,7 @@ type ApiErrorResponse = {
     HlmButtonImports,
     HlmInputImports,
     HlmLabelImports,
-    HlmCardImports,
+    HlmItemImports,
     TranslatePipe,
     PageLayoutComponent,
     PageHeaderComponent
